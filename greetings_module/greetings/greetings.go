@@ -1,9 +1,27 @@
 package greetings
 
-import "fmt"
+import (
+	"fmt"
+	"errors"
+	"math/rand"
+)
 
-func Hello(name string) string {
-	message := fmt.Sprintf("Hullo %v. Bievenue", name)
+func Hello(name string) (string, error) {
+	if name == "" {
+		return "", errors.New("Name is empty")
+	}
 
-	return message;
+	message := fmt.Sprintf(randomFormat(), name)
+
+	return message, nil
+}
+
+func randomFormat() string {
+	var formats []string = []string {
+		"Hi, %v. Bievenue",
+		"Super to see you, %v!",
+		"Hail, %v! Well met!",
+	}
+
+	return formats[rand.Intn(len(formats))]
 }

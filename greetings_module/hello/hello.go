@@ -2,10 +2,19 @@ package main
 
 import (
 	"fmt"
+	"log"
 	"example.com/greetings"
 )
 
 func main() {
-	var message string = greetings.Hello("Clark Kent")
+	log.SetPrefix("greetings: ")
+	log.SetFlags(0)
+
+	message, error := greetings.Hello("23453")
+
+	if error != nil {
+		log.Fatal(error)
+	}
+
 	fmt.Println(message)
 }
